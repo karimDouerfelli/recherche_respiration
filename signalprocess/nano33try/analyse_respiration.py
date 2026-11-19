@@ -4,7 +4,7 @@ import pandas as pd
 from scipy.signal import butter, filtfilt, medfilt, welch
 
 # 1. Chargement et remise à l'échelle du temps
-df = pd.read_csv("respiration_brute.csv")
+df = pd.read_csv("respiration_hj180_gauche.csv")
 t = df["Timestamp"].values - df["Timestamp"].values[0]
 rssi_brut = df["RSSI"].values
 

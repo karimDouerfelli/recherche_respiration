@@ -1,0 +1,11 @@
+device nRF52811_xxAA
+si 1
+speed 100
+SWDSelect
+SWDWriteDP 1 0x50000000
+SWDWriteDP 2 0x01000000
+SWDReadAP 3
+SWDReadDP 3
+SWDReadAP 2
+SWDReadDP 3
+q

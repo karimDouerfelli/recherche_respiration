@@ -23,7 +23,8 @@ except ImportError:
 # ==============================================================================
 # 1. PARAMETRES DU SYSTEME ET DU CAPTEUR
 # ==============================================================================
-NOM_BALISE = "Nano_Respiration"
+# Balises Bluetooth supportées (nRF52811 / HJ-180IMH-11 et Arduino Nano 33)
+NOMS_BALISES = ["HJ180_Respiration", "Nano_Respiration", "nRF52811_Respiration"]
 UUID_CHAR = "00002a37-0000-1000-8000-00805f9b34fb"
 
 # Cadence matérielle de l'Arduino Nano 33 BLE
@@ -155,14 +156,17 @@ class GestionnaireFlux:
     async def _gestionnaire_ble_ou_simu(self):
         while self.en_cours_execution:
             if not self.mode_simu and BLEAK_DISPONIBLE:
-                self.etat_connexion = f"Recherche de '{NOM_BALISE}'..."
+                self.etat_connexion = "Recherche capteur BLE (HJ-180 / Nano)..."
                 try:
-                    device = await BleakScanner.find_device_by_name(NOM_BALISE, timeout=3.5)
+                    def filtre_device(d, adv):
+                        return (d.name in NOMS_BALISES) if d.name else False
+
+                    device = await BleakScanner.find_device_by_filter(filtre_device, timeout=3.5)
                     if device:
                         self.etat_connexion = f"Connexion à {device.name}..."
                         async with BleakClient(device) as client:
                             self.ble_connecte = True
-                            self.etat_connexion = f"Connecté BLE : {NOM_BALISE}"
+                            self.etat_connexion = f"Connecté BLE : {device.name}"
 
                             def callback_ble(sender, data):
                                 val = struct.unpack("<i", data)[0]

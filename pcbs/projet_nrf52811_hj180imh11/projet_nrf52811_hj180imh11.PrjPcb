@@ -1,0 +1,13 @@
+[Design]
+Version=1.0
+HierarchyMode=0
+ChannelRoomNamingStyle=0
+OutputPath=
+LogFolderPath=
+ManagedProjectGUID=
+
+[Document1]
+DocumentPath=Board1\Schematic1\1_P1.schdoc
+
+[Document2]
+DocumentPath=Board1\PCB1.pcbdoc

@@ -1,0 +1,9 @@
+si 1
+speed 100
+SWDSelect
+SWDReadDP 0
+SWDWriteDP 1 0x50000000
+SWDReadDP 1
+sleep 100
+SWDReadDP 1
+q

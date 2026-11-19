@@ -1,0 +1,8 @@
+[Design]
+Version=1.0
+
+[Document1]
+DocumentPath=1_P1.schdoc
+
+[Document2]
+DocumentPath=..\PCB1.pcbdoc

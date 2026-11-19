@@ -1,0 +1,6 @@
+device nRF52811_xxAA
+si 1
+speed 100
+con
+SWDReadDP 1
+q

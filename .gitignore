@@ -1,0 +1,9 @@
+
+# Cache & artefacts
+__pycache__/
+*.py[cod]
+.history/
+
+# Données / captures / exports lourds (à adapter selon tes besoins)
+*.csv
+*.zip

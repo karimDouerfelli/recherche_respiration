@@ -1,0 +1,6 @@
+si 1
+speed 500
+connect
+unlock nrf52
+erase
+q

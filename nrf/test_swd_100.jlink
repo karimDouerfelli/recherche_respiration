@@ -1,0 +1,6 @@
+si 1
+speed 100
+SWDSelect
+SWDReadDP 0
+SWDReadDP 1
+q
